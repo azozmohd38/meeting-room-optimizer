@@ -1,0 +1,5 @@
+body { background: #f6f8fb; }
+.card { border: 0; border-radius: 0.8rem; }
+.navbar-brand { letter-spacing: 0.15px; }
+.progress { height: 0.9rem; }
+.table th { white-space: nowrap; }
