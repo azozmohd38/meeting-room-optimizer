@@ -1,0 +1,5 @@
+Run the application, take two screenshots, and save them in this folder:
+1. dashboard.png
+2. booking-form.png
+
+The README already points to this folder.
