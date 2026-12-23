@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>New Booking</title><link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"><link th:href="@{/css/style.css}" rel="stylesheet"></head>
+<body>
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary"><div class="container"><a class="navbar-brand fw-bold" th:href="@{/}">Meeting Room Optimizer</a><div class="navbar-nav ms-auto"><a class="nav-link" th:href="@{/dashboard}">Dashboard</a><a class="nav-link" th:href="@{/rooms}">Rooms</a><a class="nav-link active" th:href="@{/bookings/new}">New Booking</a><a class="nav-link" th:href="@{/bookings}">Bookings</a></div></div></nav>
+<main class="container py-4"><div class="row justify-content-center"><div class="col-lg-8"><div class="card shadow-sm"><div class="card-body p-4"><h1 class="h3">Create a Meeting Booking</h1><p class="text-muted">The system automatically selects the smallest available room that fits.</p>
+    <div th:if="${error}" class="alert alert-danger" th:text="${error}"></div>
+    <form th:action="@{/bookings}" th:object="${bookingRequest}" method="post"><div class="row g-3"><div class="col-md-6"><label class="form-label">Meeting Title</label><input class="form-control" th:field="*{title}" required></div><div class="col-md-6"><label class="form-label">Organizer</label><input class="form-control" th:field="*{organizer}" required></div>
+        <div class="col-md-4"><label class="form-label">Attendees</label><input class="form-control" type="number" min="1" th:field="*{attendees}" required></div><div class="col-md-4"><label class="form-label">Date</label><input class="form-control" type="date" th:field="*{bookingDate}" required></div><div class="col-md-4"></div>
+        <div class="col-md-6"><label class="form-label">Start Time</label><input class="form-control" type="time" min="08:00" max="18:00" step="900" th:field="*{startTime}" required></div><div class="col-md-6"><label class="form-label">End Time</label><input class="form-control" type="time" min="08:00" max="18:00" step="900" th:field="*{endTime}" required></div>
+        <div class="col-12"><label class="form-label d-block">Required Equipment</label><div class="form-check form-check-inline"><input class="form-check-input" type="checkbox" th:field="*{requiredProjector}"><label class="form-check-label">Projector</label></div><div class="form-check form-check-inline"><input class="form-check-input" type="checkbox" th:field="*{requiredVideoConference}"><label class="form-check-label">Video Conference</label></div></div>
+        <div class="col-12 mt-4"><button class="btn btn-primary">Find Best Room and Book</button><a class="btn btn-outline-secondary ms-2" th:href="@{/bookings}">View Bookings</a></div>
+    </div></form>
+</div></div></div></div></main>
+</body>
+</html>
